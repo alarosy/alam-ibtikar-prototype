@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+
+/* Design tokens — contrast ratios checked against WCAG AA (see the plan). */
+@theme {
+  --font-sans: 'IBM Plex Sans Arabic', system-ui, 'Segoe UI', Tahoma, sans-serif;
+
+  --color-bg: #f5f7f8;
+  --color-surface: #ffffff;
+  --color-ink-900: #17212b;
+  --color-ink-700: #3b4754;
+  --color-ink-500: #5b6775;
+  --color-field: #7a8693;
+  --color-soft: #e2e6ea;
+
+  --color-primary-50: #eaf5f6;
+  --color-primary-100: #d3ebee;
+  --color-primary-600: #0b6b7a;
+  --color-primary-700: #095866;
+  --color-primary-800: #07464f;
+
+  --color-accent-500: #b7791f;
+  --color-accent-700: #7a4f0e;
+
+  --color-success-50: #e7f4ec;
+  --color-success-700: #1b6b3f;
+  --color-warning-50: #fdf3df;
+  --color-warning-700: #7a4e00;
+  --color-danger-50: #fcebea;
+  --color-danger-700: #b3261e;
+  --color-info-50: #e8f0fa;
+  --color-info-700: #1d5a9e;
+
+  --color-demo: #fbe7a8;
+  --color-demo-ink: #4a3200;
+
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.75rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.875rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2.25rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.5rem;
+
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+
+  --shadow-card: 0 1px 2px rgb(23 33 43 / 0.06), 0 1px 3px rgb(23 33 43 / 0.08);
+  --shadow-dialog: 0 12px 32px rgb(23 33 43 / 0.2);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-base text-ink-900 antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary-600);
+    outline-offset: 2px;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+  /* Arabic needs a little more room between lines than Latin */
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold text-ink-900;
+  }
+  dialog::backdrop {
+    background: rgb(23 33 43 / 0.45);
+  }
+}
+
+@layer components {
+  .field {
+    @apply block min-h-12 w-full rounded-control border border-field bg-surface px-3 py-2 text-base text-ink-900 placeholder:text-ink-500 disabled:cursor-not-allowed disabled:bg-bg disabled:text-ink-500;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-danger-700 ring-1 ring-danger-700;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ── Print ─────────────────────────────────────────────────────────────────── */
+@page receipt {
+  size: A4 portrait;
+  margin: 0;
+}
+@page certificate {
+  size: A4 landscape;
+  margin: 0;
+}
+@page report {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  main > div {
+    max-width: none !important;
+  }
+  .print-sheet {
+    transform: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+  .print-scale {
+    height: auto !important;
+    width: auto !important;
+    overflow: visible !important;
+  }
+  .page-receipt {
+    page: receipt;
+  }
+  .page-certificate {
+    page: certificate;
+  }
+  .page-report {
+    page: report;
+  }
+}
