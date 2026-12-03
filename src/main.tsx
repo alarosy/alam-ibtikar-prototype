@@ -1,0 +1,16 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { RoleProvider } from './auth/RoleContext'
+import { App } from './App'
+import './styles/index.css'
+
+const root = document.getElementById('root')
+if (!root) throw new Error('#root missing')
+
+createRoot(root).render(
+  <StrictMode>
+    <RoleProvider>
+      <App />
+    </RoleProvider>
+  </StrictMode>,
+)
