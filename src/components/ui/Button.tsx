@@ -1,16 +1,18 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Link, type LinkProps } from 'react-router'
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger'
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'onDark'
 type Size = 'lg' | 'md'
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-control font-semibold transition-colors select-none disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap'
+  'inline-flex items-center justify-center gap-2 font-semibold transition-colors select-none disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap'
+/** Primary is a lime pill with black text (15:1). Lime is never used as text on light backgrounds. */
 const variants: Record<Variant, string> = {
-  primary: 'bg-primary-600 text-white hover:bg-primary-700 active:bg-primary-800',
-  secondary: 'border border-field bg-surface text-ink-900 hover:bg-bg',
-  ghost: 'text-primary-700 hover:bg-primary-50',
-  danger: 'bg-danger-700 text-white hover:brightness-95',
+  primary: 'rounded-full bg-lime-400 text-night-950 shadow-[0_6px_20px_-8px_rgb(200_241_53/0.9)] hover:bg-lime-300 active:brightness-95',
+  secondary: 'rounded-full border border-field bg-surface text-ink-900 hover:bg-bg',
+  ghost: 'rounded-full text-leaf-700 hover:bg-lime-50',
+  danger: 'rounded-full bg-danger-700 text-white hover:brightness-95',
+  onDark: 'rounded-full border border-white/40 text-white hover:bg-white/10',
 }
 const sizes: Record<Size, string> = {
   lg: 'min-h-12 px-5 text-base',

@@ -1,11 +1,21 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 const PAD = { default: 'p-4 sm:p-6', small: 'p-3', none: '' } as const
+const TONE = {
+  light: 'border border-soft bg-surface text-ink-900 shadow-card',
+  dark: 'dark-surface border border-night-700 bg-night-800 text-white',
+} as const
 
-/** Padding is a prop, not an extra class, so it never competes with the default. */
-export function Card({ className = '', pad = 'default', children, ...rest }: HTMLAttributes<HTMLElement> & { pad?: keyof typeof PAD }) {
+/** Padding and tone are props, not extra classes, so they never compete with the defaults. */
+export function Card({
+  className = '',
+  pad = 'default',
+  tone = 'light',
+  children,
+  ...rest
+}: HTMLAttributes<HTMLElement> & { pad?: keyof typeof PAD; tone?: keyof typeof TONE }) {
   return (
-    <section className={`rounded-card bg-surface shadow-card ${PAD[pad]} ${className}`} {...rest}>
+    <section className={`rounded-card ${TONE[tone]} ${PAD[pad]} ${className}`} {...rest}>
       {children}
     </section>
   )
@@ -23,16 +33,52 @@ export function CardHeader({ title, subtitle, action }: { title: ReactNode; subt
   )
 }
 
-export function PageHeader({ title, subtitle, action, back }: { title: ReactNode; subtitle?: ReactNode; action?: ReactNode; back?: ReactNode }) {
+/** Small pill above a heading, like «من نحن» in the reference. */
+export function Eyebrow({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
+  return (
+    <span
+      className={`mb-2 inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-sm font-semibold ${
+        dark ? 'border border-white/15 bg-white/10 text-white' : 'border border-soft bg-surface text-ink-700'
+      }`}
+    >
+      <span className={`size-1.5 rounded-full ${dark ? 'bg-lime-400' : 'bg-leaf-700'}`} aria-hidden />
+      {children}
+    </span>
+  )
+}
+
+export function PageHeader({
+  title, subtitle, action, back, eyebrow,
+}: { title: ReactNode; subtitle?: ReactNode; action?: ReactNode; back?: ReactNode; eyebrow?: ReactNode }) {
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
         {back}
-        <h1 className="text-2xl">{title}</h1>
-        {subtitle && <p className="mt-1 text-ink-700">{subtitle}</p>}
+        {eyebrow && <div><Eyebrow>{eyebrow}</Eyebrow></div>}
+        <h1 className="text-2xl font-extrabold sm:text-4xl">{title}</h1>
+        {subtitle && <p className="mt-2 max-w-3xl text-ink-700">{subtitle}</p>}
       </div>
       {action && <div className="flex flex-wrap gap-2">{action}</div>}
     </header>
+  )
+}
+
+/** Dark glowing band at the top of key screens, like the reference's hero. */
+export function Hero({
+  eyebrow, title, subtitle, action, children, className = '',
+}: { eyebrow?: ReactNode; title: ReactNode; subtitle?: ReactNode; action?: ReactNode; children?: ReactNode; className?: string }) {
+  return (
+    <section className={`dark-surface glow-dark relative mb-6 overflow-hidden rounded-card p-5 text-white sm:p-8 ${className}`}>
+      <div className="flex flex-wrap items-end justify-between gap-5">
+        <div className="min-w-0 max-w-3xl">
+          {eyebrow && <Eyebrow dark>{eyebrow}</Eyebrow>}
+          <h1 className="font-display text-[1.875rem] leading-[2.75rem] font-extrabold text-white sm:text-hero">{title}</h1>
+          {subtitle && <p className="mt-3 text-lg text-white/85">{subtitle}</p>}
+        </div>
+        {action && <div className="flex flex-wrap gap-2">{action}</div>}
+      </div>
+      {children && <div className="mt-6">{children}</div>}
+    </section>
   )
 }
 

@@ -18,18 +18,18 @@ export function Field({
   const describedBy = [hint ? `${id}-hint` : '', error ? `${id}-err` : ''].filter(Boolean).join(' ') || undefined
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block font-medium text-ink-900">
+      <label htmlFor={id} className="field-label mb-1.5 block font-medium text-ink-900">
         {label}
-        {optional && <span className="ms-1 text-sm font-normal text-ink-500">(اختياري)</span>}
+        {optional && <span className="field-hint ms-1 text-sm font-normal text-ink-500">(اختياري)</span>}
       </label>
       {children({ id, 'aria-invalid': !!error, 'aria-describedby': describedBy })}
       {hint && !error && (
-        <p id={`${id}-hint`} className="mt-1 text-sm text-ink-500">
+        <p id={`${id}-hint`} className="field-hint mt-1 text-sm text-ink-500">
           {hint}
         </p>
       )}
       {error && (
-        <p id={`${id}-err`} className="mt-1 text-sm font-medium text-danger-700">
+        <p id={`${id}-err`} className="field-error mt-1 text-sm font-medium text-danger-700">
           {error}
         </p>
       )}
@@ -57,8 +57,8 @@ export function Choice<T extends string>({
         {options.map((o) => (
           <label
             key={o.value}
-            className={`flex min-h-12 cursor-pointer flex-col justify-center rounded-control border px-4 py-2 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-primary-600 ${
-              value === o.value ? 'border-primary-600 bg-primary-50 text-primary-800 ring-1 ring-primary-600' : 'border-field bg-surface hover:bg-bg'
+            className={`flex min-h-12 cursor-pointer flex-col justify-center rounded-control border px-4 py-2 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-leaf-700 ${
+              value === o.value ? 'border-leaf-700 bg-lime-50 text-leaf-800 ring-1 ring-leaf-700' : 'border-field bg-surface hover:bg-bg'
             }`}
           >
             <input type="radio" name={name} className="sr-only" checked={value === o.value} onChange={() => onChange(o.value)} />

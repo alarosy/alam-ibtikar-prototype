@@ -3,27 +3,38 @@
 @import '@fontsource/ibm-plex-sans-arabic/500.css';
 @import '@fontsource/ibm-plex-sans-arabic/600.css';
 @import '@fontsource/ibm-plex-sans-arabic/700.css';
+@import '@fontsource/alexandria/700.css';
+@import '@fontsource/alexandria/800.css';
 
-/* Design tokens — contrast ratios checked against WCAG AA (see the plan). */
+/*
+ * Design tokens (D-030): warm near-black + glowing lime, white sections.
+ * Contrast checked against WCAG AA. Lime is never text on a light background —
+ * on light surfaces green text uses leaf-700; lime is a fill under black text.
+ */
 @theme {
   --font-sans: 'IBM Plex Sans Arabic', system-ui, 'Segoe UI', Tahoma, sans-serif;
+  --font-display: 'Alexandria', 'IBM Plex Sans Arabic', system-ui, sans-serif;
 
-  --color-bg: #f5f7f8;
+  --color-bg: #f3f4f0;
   --color-surface: #ffffff;
-  --color-ink-900: #17212b;
-  --color-ink-700: #3b4754;
-  --color-ink-500: #5b6775;
-  --color-field: #7a8693;
-  --color-soft: #e2e6ea;
+  --color-ink-900: #0e110c;
+  --color-ink-700: #3a4036;
+  --color-ink-500: #5d6458;
+  --color-field: #7c8477;
+  --color-soft: #e3e6de;
 
-  --color-primary-50: #eaf5f6;
-  --color-primary-100: #d3ebee;
-  --color-primary-600: #0b6b7a;
-  --color-primary-700: #095866;
-  --color-primary-800: #07464f;
+  --color-night-950: #0a0c09;
+  --color-night-900: #121510;
+  --color-night-800: #1b1f18;
+  --color-night-700: #2a3025;
+  --color-on-dark-muted: #a9b0a3;
 
-  --color-accent-500: #b7791f;
-  --color-accent-700: #7a4f0e;
+  --color-lime-50: #f3fbd9;
+  --color-lime-100: #e6f7b0;
+  --color-lime-300: #ddf97a;
+  --color-lime-400: #c8f135;
+  --color-leaf-700: #3f6212;
+  --color-leaf-800: #2f4a0e;
 
   --color-success-50: #e7f4ec;
   --color-success-700: #1b6b3f;
@@ -50,11 +61,16 @@
   --text-3xl: 1.875rem;
   --text-3xl--line-height: 2.5rem;
 
-  --radius-control: 0.5rem;
-  --radius-card: 0.75rem;
+  --text-4xl: 1.875rem;
+  --text-4xl--line-height: 2.75rem;
+  --text-hero: 3rem;
+  --text-hero--line-height: 4.25rem;
 
-  --shadow-card: 0 1px 2px rgb(23 33 43 / 0.06), 0 1px 3px rgb(23 33 43 / 0.08);
-  --shadow-dialog: 0 12px 32px rgb(23 33 43 / 0.2);
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
+
+  --shadow-card: 0 1px 2px rgb(14 17 12 / 0.05), 0 4px 16px rgb(14 17 12 / 0.05);
+  --shadow-dialog: 0 16px 40px rgb(14 17 12 / 0.25);
 }
 
 @layer base {
@@ -65,8 +81,13 @@
     @apply bg-bg font-sans text-base text-ink-900 antialiased;
   }
   :focus-visible {
-    outline: 2px solid var(--color-primary-600);
+    outline: 2px solid var(--color-leaf-700);
     outline-offset: 2px;
+  }
+  /* On dark surfaces the focus ring is lime (14:1 on night-900). */
+  .dark-surface :focus-visible,
+  .dark-surface:focus-visible {
+    outline-color: var(--color-lime-400);
   }
   input,
   select,
@@ -78,10 +99,10 @@
   h1,
   h2,
   h3 {
-    @apply font-semibold text-ink-900;
+    @apply font-display font-bold text-ink-900;
   }
   dialog::backdrop {
-    background: rgb(23 33 43 / 0.45);
+    background: rgb(10 12 9 / 0.6);
   }
 }
 
@@ -95,6 +116,45 @@
   .num {
     font-variant-numeric: tabular-nums;
   }
+
+  /*
+   * Glow: decorative only, kept in the corners away from the text start (right, in RTL),
+   * at ≤36% lime so white text stays above 7:1. No muted grey text is placed over it.
+   */
+  .glow-dark {
+    background-color: var(--color-night-950);
+    background-image:
+      radial-gradient(55% 80% at 4% -20%, rgb(200 241 53 / 0.36), transparent 65%),
+      radial-gradient(40% 60% at 25% 115%, rgb(230 240 74 / 0.22), transparent 60%);
+  }
+  .glow-side {
+    background-color: var(--color-night-900);
+    background-image: radial-gradient(90% 30% at 50% -6%, rgb(200 241 53 / 0.16), transparent 70%);
+  }
+  .glow-tile {
+    background-color: var(--color-night-950);
+    background-image: radial-gradient(85% 85% at 15% 100%, rgb(200 241 53 / 0.85), rgb(230 240 74 / 0.25) 45%, transparent 75%);
+  }
+  .glow-page {
+    background-image:
+      radial-gradient(40% 35% at 0% 0%, rgb(200 241 53 / 0.24), transparent 70%),
+      radial-gradient(30% 30% at 100% 60%, rgb(230 240 74 / 0.08), transparent 70%);
+    background-attachment: fixed;
+  }
+}
+
+/*
+ * Field text on dark cards (login): white labels, muted hints (7.5:1), light-red errors (8.4:1).
+ * Unlayered on purpose, so it overrides the light-surface utility colours set in Field.
+ */
+.dark-surface .field-label {
+  color: #fff;
+}
+.dark-surface .field-hint {
+  color: var(--color-on-dark-muted);
+}
+.dark-surface .field-error {
+  color: #ff9e94;
 }
 
 /* ── Print ─────────────────────────────────────────────────────────────────── */

@@ -4,7 +4,7 @@ export type Tone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'i
 
 const tones: Record<Tone, string> = {
   neutral: 'bg-bg text-ink-700 border-soft',
-  primary: 'bg-primary-50 text-primary-800 border-primary-100',
+  primary: 'bg-lime-50 text-leaf-800 border-lime-100',
   success: 'bg-success-50 text-success-700 border-success-700/20',
   warning: 'bg-warning-50 text-warning-700 border-warning-700/20',
   danger: 'bg-danger-50 text-danger-700 border-danger-700/20',
