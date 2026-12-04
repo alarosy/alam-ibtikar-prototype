@@ -22,7 +22,7 @@ export function ReceiptPage({ view, backTo }: ReceiptPageProps) {
     <div className="page-receipt">
       <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <Link to={backTo} className="mb-1 inline-flex items-center gap-1 font-medium text-primary-700 hover:underline">
+          <Link to={backTo} className="mb-1 inline-flex items-center gap-1 font-medium text-leaf-700 hover:underline">
             <ArrowRight size={18} aria-hidden /> رجوع
           </Link>
           <h1 className="flex flex-wrap items-center gap-2 text-2xl">

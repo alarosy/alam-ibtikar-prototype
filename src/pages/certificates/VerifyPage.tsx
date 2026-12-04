@@ -3,7 +3,8 @@ import { BadgeCheck, CircleX, SearchX } from 'lucide-react'
 import { formatDateLong } from '../../data/logic/dates'
 import type { VerifyView } from '../../data/views'
 import { DemoBanner } from '../../components/layout/DemoBanner'
-import { LogoMark } from '../../components/layout/Logo'
+import { Logo } from '../../components/layout/Logo'
+import { Eyebrow } from '../../components/ui/Card'
 import { Button } from '../../components/ui/Button'
 import { Ltr } from '../../components/ui/Misc'
 
@@ -20,17 +21,22 @@ export interface VerifyPageProps {
 export function VerifyPage({ view, dateText, onCheck }: VerifyPageProps) {
   const [serial, setSerial] = useState(view?.serial ?? '')
   return (
-    <div className="min-h-dvh">
+    <div className="glow-page min-h-dvh">
       <DemoBanner dateText={dateText} />
-      <main className="mx-auto max-w-lg px-4 py-8">
-        <div className="mb-6 flex flex-col items-center text-center">
-          <LogoMark size={64} />
-          <p className="mt-3 text-xl font-bold">معهد عالم الابتكار</p>
-          <h1 className="mt-1 text-2xl">التحقق من شهادة</h1>
+      <header className="dark-surface glow-dark px-4 pt-6 pb-24 text-white">
+        <div className="mx-auto max-w-lg">
+          <Logo compact onDark />
+          <div className="mt-8">
+            <Eyebrow dark>صفحة عامة</Eyebrow>
+            <h1 className="font-display text-[2rem] leading-[2.75rem] font-extrabold text-white sm:text-[2.5rem] sm:leading-[3.25rem]">التحقق من شهادة</h1>
+            <p className="mt-2 text-white/85">تأكد أن الشهادة صادرة فعلاً عن معهد عالم الابتكار.</p>
+          </div>
         </div>
+      </header>
+      <main className="mx-auto -mt-16 max-w-lg px-4 pb-10">
 
         {view && (
-          <section className="mb-6 rounded-card bg-surface p-6 shadow-card" aria-live="polite">
+          <section className="mb-6 rounded-card border border-soft bg-surface p-6 shadow-dialog" aria-live="polite">
             {!view.found ? (
               <div className="text-center">
                 <SearchX size={48} className="mx-auto text-ink-500" aria-hidden />
@@ -56,7 +62,7 @@ export function VerifyPage({ view, dateText, onCheck }: VerifyPageProps) {
         )}
 
         <form
-          className="rounded-card bg-surface p-6 shadow-card"
+          className="rounded-card border border-soft bg-surface p-6 shadow-card"
           onSubmit={(e) => {
             e.preventDefault()
             if (serial.trim()) onCheck(serial.trim())

@@ -42,13 +42,13 @@ export function StudentProfilePage({ profile, canReceive, canEnroll }: StudentPr
     <div>
       <PageHeader
         back={
-          <Link to="/students" className="mb-2 inline-flex items-center gap-1 font-medium text-primary-700 hover:underline">
+          <Link to="/students" className="mb-2 inline-flex items-center gap-1 font-medium text-leaf-700 hover:underline">
             <ArrowRight size={18} aria-hidden /> الطلاب
           </Link>
         }
         title={
           <span className="flex items-center gap-3">
-            <span className="grid size-14 shrink-0 place-items-center rounded-full bg-primary-100 text-lg font-bold text-primary-800" aria-hidden>{initials}</span>
+            <span className="grid size-14 shrink-0 place-items-center rounded-full bg-night-950 text-lg font-bold text-lime-400" aria-hidden>{initials}</span>
             <span className="min-w-0">
               {s.name}
               <span className="mt-1 flex flex-wrap items-center gap-2 text-base font-normal">
@@ -102,7 +102,7 @@ export function StudentProfilePage({ profile, canReceive, canEnroll }: StudentPr
               { label: 'تاريخ التسجيل في المعهد', value: formatDateLong(s.registeredAt) },
               {
                 label: 'أخ أو أخت في المعهد',
-                value: profile.sibling ? <Link className="text-primary-700 hover:underline" to={`/students/${profile.sibling.id}`}>{profile.sibling.name}</Link> : '—',
+                value: profile.sibling ? <Link className="text-leaf-700 hover:underline" to={`/students/${profile.sibling.id}`}>{profile.sibling.name}</Link> : '—',
               },
             ]}
           />
@@ -173,10 +173,10 @@ export function StudentProfilePage({ profile, canReceive, canEnroll }: StudentPr
               <ul className="divide-y divide-soft">
                 {profile.certificates.map((c) => (
                   <li key={c.serial} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                    <span className="flex items-center gap-2"><Award size={18} className="text-accent-700" aria-hidden /> المستوى {c.level} · <Ltr>{c.serial}</Ltr></span>
+                    <span className="flex items-center gap-2"><Award size={18} className="text-warning-700" aria-hidden /> المستوى {c.level} · <Ltr>{c.serial}</Ltr></span>
                     <span className="flex items-center gap-2">
                       {c.status === 'valid' ? <Badge tone="success">صالحة</Badge> : <Badge tone="danger">ملغاة</Badge>}
-                      <Link to={`/verify/${c.serial}`} className="inline-flex min-h-11 items-center text-primary-700 hover:underline">صفحة التحقق</Link>
+                      <Link to={`/verify/${c.serial}`} className="inline-flex min-h-11 items-center text-leaf-700 hover:underline">صفحة التحقق</Link>
                     </span>
                   </li>
                 ))}

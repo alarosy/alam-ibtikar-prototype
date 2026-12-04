@@ -23,6 +23,7 @@ export function PaymentsPage({ items, canReceive, receiverNames }: PaymentsPageP
   return (
     <div>
       <PageHeader
+        eyebrow="المالية"
         title="استلام الدفعات"
         subtitle={canReceive ? 'اختر الطالب ثم «استلام». يصدر الإيصال برقم تلقائي.' : 'قائمة للاطلاع فقط.'}
       />
@@ -67,7 +68,7 @@ function Row({ i, canReceive }: { i: PaymentQueueItem; canReceive: boolean }) {
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 py-3">
       <div className="min-w-0">
-        <Link to={`/students/${i.studentId}`} className="font-semibold text-ink-900 hover:text-primary-700 hover:underline">
+        <Link to={`/students/${i.studentId}`} className="font-semibold text-ink-900 hover:text-leaf-700 hover:underline">
           {i.studentName}
         </Link>
         <p className="text-sm text-ink-700">

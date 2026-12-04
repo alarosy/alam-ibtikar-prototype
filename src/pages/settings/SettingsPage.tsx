@@ -35,7 +35,8 @@ export function SettingsPage(props: SettingsPageProps) {
 
   return (
     <div>
-      <PageHeader title="الإعدادات" subtitle="كل تغيير مالي يُحفظ بتاريخ سريان: لا يمس التسجيلات السابقة، ويُحفظ سجله." />
+      <PageHeader
+        eyebrow="الإدارة" title="الإعدادات" subtitle="كل تغيير مالي يُحفظ بتاريخ سريان: لا يمس التسجيلات السابقة، ويُحفظ سجله." />
       <Tabs<Tab>
         label="أقسام الإعدادات"
         value={tab}
@@ -176,7 +177,7 @@ function VersionedRow({ title, versions, today, kind, onSave }: { title: string;
 
       {versions.length > 1 && (
         <details className="mt-3">
-          <summary className="inline-flex min-h-11 cursor-pointer items-center gap-1 text-sm font-medium text-primary-700"><History size={16} aria-hidden /> السجل ({versions.length})</summary>
+          <summary className="inline-flex min-h-11 cursor-pointer items-center gap-1 text-sm font-medium text-leaf-700"><History size={16} aria-hidden /> السجل ({versions.length})</summary>
           <ul className="mt-1 space-y-1 text-sm text-ink-700">
             {[...versions].reverse().map((v) => (
               <li key={v.effectiveFrom}>{show(v.value)} من {formatDateLong(v.effectiveFrom)}</li>
@@ -328,7 +329,7 @@ function Permissions({ view, onSet }: { view: SettingsView; onSet: (id: string, 
                     />
                     <span
                       aria-hidden
-                      className="relative h-7 w-12 rounded-full bg-field transition-colors peer-checked:bg-primary-600 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary-600 after:absolute after:top-1 after:right-1 after:size-5 after:rounded-full after:bg-white after:transition-all peer-checked:after:right-6"
+                      className="relative h-7 w-12 rounded-full bg-field transition-colors peer-checked:bg-leaf-700 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-leaf-700 after:absolute after:top-1 after:right-1 after:size-5 after:rounded-full after:bg-white after:transition-all peer-checked:after:right-6"
                     />
                   </label>
                 )}

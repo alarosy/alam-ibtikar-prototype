@@ -36,7 +36,7 @@ export function ReceivePaymentPage({ ctx, onReceive }: ReceivePaymentPageProps) 
   const refError = method === 'transfer' && ref.trim().length < 3 ? 'اكتب رقم الحوالة أو مرجعها.' : null
 
   const back = (
-    <Link to="/payments" className="mb-2 inline-flex items-center gap-1 font-medium text-primary-700 hover:underline">
+    <Link to="/payments" className="mb-2 inline-flex items-center gap-1 font-medium text-leaf-700 hover:underline">
       <ArrowRight size={18} aria-hidden /> استلام الدفعات
     </Link>
   )
@@ -57,7 +57,8 @@ export function ReceivePaymentPage({ ctx, onReceive }: ReceivePaymentPageProps) 
 
   return (
     <div>
-      <PageHeader back={back} title="استلام دفعة" subtitle={<>{ctx.studentName} · <Ltr>{ctx.studentId}</Ltr></>} />
+      <PageHeader
+        eyebrow="المالية" back={back} title="استلام دفعة" subtitle={<>{ctx.studentName} · <Ltr>{ctx.studentId}</Ltr></>} />
       <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
         <Card className="space-y-5">
           <Field label="المبلغ المستلم (د.ل)" error={tried ? amountError : null} hint={<>المقترح: <Money value={ctx.suggested} /> · المتبقي كله: <Money value={view.balance.remaining} /></>}>

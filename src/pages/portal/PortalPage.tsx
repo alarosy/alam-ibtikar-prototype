@@ -2,7 +2,7 @@ import { CalendarDays, EyeOff, Info, MapPin } from 'lucide-react'
 import { formatDayMonth } from '../../data/logic/dates'
 import type { PortalView } from '../../data/views'
 import { Badge } from '../../components/ui/Badge'
-import { Card, Notice, PageHeader } from '../../components/ui/Card'
+import { Card, Hero } from '../../components/ui/Card'
 import { Ltr, Meter, Money } from '../../components/ui/Misc'
 import { InstallmentsTable } from '../students/InstallmentsTable'
 
@@ -16,16 +16,16 @@ export function PortalPage({ view }: PortalPageProps) {
   const firstName = view.student.name.split(' ')[0] ?? ''
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="mb-4">
-        <Notice tone="info" icon={<Info size={20} aria-hidden />} title="معاينة — بوابة الطالب في مرحلة لاحقة">
-          هكذا سيرى الطالب حسابه من هاتفه. الطلاب فقط لهم حسابات، دون أولياء الأمور.
-        </Notice>
-      </div>
-      <PageHeader title={`مرحباً ${firstName}`} subtitle={<>رقم القيد <Ltr>{view.student.id}</Ltr>{c ? ` · ${c.program.name} — المستوى ${c.enrollment.level}` : ''}</>} />
+      <Hero
+        eyebrow="بوابة الطالب · معاينة لمرحلة لاحقة"
+        title={`مرحباً ${firstName}`}
+        subtitle={<>رقم القيد <Ltr>{view.student.id}</Ltr>{c ? ` · ${c.program.name} — المستوى ${c.enrollment.level}` : ''}</>}
+      />
+      <p className="mb-4 flex items-center gap-2 text-sm text-ink-700"><Info size={16} aria-hidden /> هكذا سيرى الطالب حسابه من هاتفه. الطلاب فقط لهم حسابات، دون أولياء الأمور.</p>
 
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
-          <h2 className="mb-3 flex items-center gap-2 text-lg"><CalendarDays size={20} className="text-primary-700" aria-hidden /> حصصي القادمة</h2>
+          <h2 className="mb-3 flex items-center gap-2 text-lg"><CalendarDays size={20} className="text-leaf-700" aria-hidden /> حصصي القادمة</h2>
           {view.upcoming.length === 0 ? (
             <p className="text-ink-700">لا توجد حصص قادمة في هذا المستوى.</p>
           ) : (

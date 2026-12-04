@@ -40,6 +40,7 @@ export function CashboxPage({ view, canRequestCancel, canApproveCancel, onDateCh
   return (
     <div className="page-report">
       <PageHeader
+        eyebrow="المالية"
         title="الصندوق"
         subtitle={`حصيلة ${isToday ? 'اليوم' : 'يوم'} ${formatDateLong(view.date)}`}
         action={
@@ -138,7 +139,7 @@ export function CashboxPage({ view, canRequestCancel, canApproveCancel, onDateCh
                   const r = row.receipt
                   return (
                     <tr key={r.no} className={r.status === 'cancelled' ? 'text-ink-500 line-through decoration-ink-500/50' : ''}>
-                      <td className="px-4 py-2"><Link to={`/receipts/${r.no}`} className="font-medium text-primary-700 no-underline hover:underline"><Ltr>{r.no}</Ltr></Link></td>
+                      <td className="px-4 py-2"><Link to={`/receipts/${r.no}`} className="font-medium text-leaf-700 no-underline hover:underline"><Ltr>{r.no}</Ltr></Link></td>
                       <td className="px-4 py-2 whitespace-nowrap">{formatTime(r.time)}</td>
                       <td className="px-4 py-2">
                         {row.payerName}
@@ -239,7 +240,7 @@ export function CashboxPage({ view, canRequestCancel, canApproveCancel, onDateCh
 
 function Stat({ label, value, sub, strong }: { label: string; value: ReactNode; sub?: ReactNode; strong?: boolean }) {
   return (
-    <div className={`rounded-card p-4 shadow-card ${strong ? 'bg-primary-700 text-white' : 'bg-surface'}`}>
+    <div className={`rounded-card p-4 shadow-card ${strong ? 'dark-surface glow-dark text-white' : 'border border-soft bg-surface'}`}>
       <p className={strong ? 'text-white/90' : 'text-ink-700'}>{label}</p>
       <p className="mt-1 text-2xl font-bold">{value}</p>
       {sub && <p className={`mt-1 text-sm ${strong ? 'text-white/90' : 'text-ink-700'}`}>{sub}</p>}

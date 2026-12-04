@@ -22,7 +22,8 @@ export function CertificatesPage({ view, onIssue }: CertificatesPageProps) {
 
   return (
     <div>
-      <PageHeader title="الشهادات" subtitle="تُصدر الشهادة لمن نجح في كشف معتمد وسدّد كامل المبلغ. عليها رقم تسلسلي ورمز QR للتحقق." />
+      <PageHeader
+        eyebrow="الشؤون الأكاديمية" title="الشهادات" subtitle="تُصدر الشهادة لمن نجح في كشف معتمد وسدّد كامل المبلغ. عليها رقم تسلسلي ورمز QR للتحقق." />
       <Tabs<Tab>
         label="أقسام الشهادات"
         value={tab}
@@ -43,7 +44,7 @@ export function CertificatesPage({ view, onIssue }: CertificatesPageProps) {
               {view.eligible.map((c) => (
                 <li key={`${c.studentId}-${c.groupId}`} className="flex flex-wrap items-center justify-between gap-3 py-3">
                   <div>
-                    <Link to={`/students/${c.studentId}`} className="font-semibold hover:text-primary-700 hover:underline">{c.name}</Link>
+                    <Link to={`/students/${c.studentId}`} className="font-semibold hover:text-leaf-700 hover:underline">{c.name}</Link>
                     <p className="text-sm text-ink-700">{c.programName} — المستوى {c.level} · {c.groupCode} · المجموع <span className="num">{c.total}</span> · {c.label}</p>
                   </div>
                   <Button size="md" icon={<Printer size={18} aria-hidden />} onClick={() => setConfirm(c)}>إصدار وطباعة</Button>
@@ -63,7 +64,7 @@ export function CertificatesPage({ view, onIssue }: CertificatesPageProps) {
               {view.withheld.map((c) => (
                 <li key={`${c.studentId}-${c.groupId}`} className="flex flex-wrap items-center justify-between gap-3 py-3">
                   <div>
-                    <Link to={`/students/${c.studentId}`} className="font-semibold hover:text-primary-700 hover:underline">{c.name}</Link>
+                    <Link to={`/students/${c.studentId}`} className="font-semibold hover:text-leaf-700 hover:underline">{c.name}</Link>
                     <p className="text-sm text-ink-700">{c.programName} — المستوى {c.level} · {c.groupCode} · {c.label}</p>
                   </div>
                   <Badge tone="danger" icon={<Lock size={14} aria-hidden />}>محجوزة: عليه <Money value={c.overdue} /></Badge>
@@ -98,8 +99,8 @@ export function CertificatesPage({ view, onIssue }: CertificatesPageProps) {
                     <td className="px-4 py-2">{c.status === 'valid' ? <Badge tone="success">صالحة</Badge> : <Badge tone="danger">ملغاة</Badge>}</td>
                     <td className="px-4 py-2">
                       <span className="flex gap-3">
-                        <Link className="inline-flex min-h-11 items-center text-primary-700 hover:underline" to={`/certificates/${c.serial}`}>معاينة</Link>
-                        <Link className="inline-flex min-h-11 items-center text-primary-700 hover:underline" to={`/verify/${c.serial}`}>التحقق</Link>
+                        <Link className="inline-flex min-h-11 items-center text-leaf-700 hover:underline" to={`/certificates/${c.serial}`}>معاينة</Link>
+                        <Link className="inline-flex min-h-11 items-center text-leaf-700 hover:underline" to={`/verify/${c.serial}`}>التحقق</Link>
                       </span>
                     </td>
                   </tr>
@@ -120,7 +121,7 @@ export function CertificatesPage({ view, onIssue }: CertificatesPageProps) {
           setConfirm(null)
         }}
       >
-        <p className="flex items-center gap-2"><Award size={20} className="text-accent-700" aria-hidden /> {confirm?.name} — {confirm?.programName}، المستوى {confirm?.level}</p>
+        <p className="flex items-center gap-2"><Award size={20} className="text-warning-700" aria-hidden /> {confirm?.name} — {confirm?.programName}، المستوى {confirm?.level}</p>
         <p>سيصدر للشهادة رقم تسلسلي جديد لا يُحذف. إن طُبعت خطأً تُلغى ويصدر غيرها، وتبقى الملغاة ظاهرة في صفحة التحقق.</p>
       </ConfirmDialog>
     </div>

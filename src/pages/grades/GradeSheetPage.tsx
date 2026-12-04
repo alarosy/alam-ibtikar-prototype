@@ -71,8 +71,9 @@ export function GradeSheetPage({ view, canEdit, canApprove, canAmend, onSetScore
   return (
     <div>
       <PageHeader
+        eyebrow="الشؤون الأكاديمية"
         back={
-          <Link to="/grades" className="mb-2 inline-flex items-center gap-1 font-medium text-primary-700 hover:underline">
+          <Link to="/grades" className="mb-2 inline-flex items-center gap-1 font-medium text-leaf-700 hover:underline">
             <ArrowRight size={18} aria-hidden /> الدرجات
           </Link>
         }

@@ -48,6 +48,7 @@ export function SchedulePage(props: SchedulePageProps) {
   return (
     <div>
       <PageHeader
+        eyebrow="الجدول والقاعات"
         title={isTeacher ? 'جدولي' : 'المجموعات والجدول'}
         subtitle={isTeacher ? 'حصصك في الأسبوع. لاقتراح تغيير تواصل مع الاستقبال.' : 'كل مجموعة 3 حصص أسبوعياً، في فترة من فترتين كل مساء. لا يُسمح أبداً بقاعة أو مدرّس في مكانين بالوقت نفسه.'}
         action={canEdit && tab === 'week' && !adding && <Button icon={<CalendarPlus size={20} aria-hidden />} onClick={() => setAdding(true)}>إضافة حصة</Button>}
@@ -202,8 +203,8 @@ export function SchedulePage(props: SchedulePageProps) {
 
 function BlockCard({ b, showRoom, roomName }: { b: ScheduleBlockView; showRoom: boolean; roomName: string }) {
   return (
-    <div className="mb-1 rounded-control border-s-4 border-primary-600 bg-primary-50 p-2 text-sm">
-      <p className="font-bold text-primary-800">{b.group.code}</p>
+    <div className="mb-1 rounded-control border-s-4 border-leaf-700 bg-lime-50 p-2 text-sm">
+      <p className="font-bold text-leaf-800">{b.group.code}</p>
       <p className="truncate text-ink-900">{b.programName}</p>
       <p className="truncate text-ink-700">{showRoom ? roomName : b.teacherName}</p>
     </div>
@@ -254,7 +255,7 @@ function AddBlock({
   }
 
   return (
-    <Card className="mb-5 border-2 border-primary-600/30">
+    <Card className="mb-5 border-2 border-leaf-700/30">
       <div className="mb-4 flex items-center justify-between gap-2">
         <h2 className="text-xl">إضافة حصة أسبوعية لمجموعة</h2>
         <button type="button" onClick={onCancel} className="grid size-11 place-items-center rounded-control hover:bg-bg" aria-label="إغلاق">
@@ -328,7 +329,7 @@ function AddBlock({
                       <li key={i}>
                         <button
                           type="button"
-                          className="min-h-12 w-full rounded-control border border-field bg-surface px-3 py-2 text-right text-sm hover:bg-primary-50"
+                          className="min-h-12 w-full rounded-control border border-field bg-surface px-3 py-2 text-right text-sm hover:bg-lime-50"
                           onClick={() => {
                             setPattern(f.pattern)
                             setSlot(f.slot)

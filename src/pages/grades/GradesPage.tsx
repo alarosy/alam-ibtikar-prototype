@@ -16,6 +16,7 @@ export function GradesPage({ sheets, isDirector }: GradesPageProps) {
   return (
     <div>
       <PageHeader
+        eyebrow="الشؤون الأكاديمية"
         title={isDirector ? 'الدرجات' : 'درجات مجموعاتي'}
         subtitle={isDirector ? 'المعلم يُدخل الدرجات، والمدير يعتمدها. بعد الاعتماد لا تُعدَّل إلا بموافقة المدير مع ذكر السبب.' : 'أدخل الدرجات، ثم أرسل الكشف للمدير ليعتمده.'}
       />

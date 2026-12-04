@@ -73,7 +73,7 @@ export function InstallmentsTable({ view, showReceipts = true }: { view: Enrollm
           <ul className="divide-y divide-soft text-sm">
             {view.receipts.map((r) => (
               <li key={r.no} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                <Link to={`/receipts/${r.no}`} className="inline-flex min-h-11 items-center font-medium text-primary-700 hover:underline">
+                <Link to={`/receipts/${r.no}`} className="inline-flex min-h-11 items-center font-medium text-leaf-700 hover:underline">
                   <Ltr>{r.no}</Ltr>
                 </Link>
                 <span className="text-ink-700">{formatDateShort(r.date)}</span>

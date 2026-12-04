@@ -40,6 +40,7 @@ export function StudentsPage({ rows, programs, canCreate, showMoney, showPhone }
   return (
     <div>
       <PageHeader
+        eyebrow="التسجيل"
         title="الطلاب"
         subtitle={`${rows.filter((r) => r.status === 'active').length} طالباً نشطاً`}
         action={canCreate && <ButtonLink to="/students/new" icon={<UserPlus size={20} aria-hidden />}>تسجيل طالب جديد</ButtonLink>}
@@ -68,7 +69,7 @@ export function StudentsPage({ rows, programs, canCreate, showMoney, showPhone }
           </div>
         </div>
         <label className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2">
-          <input type="checkbox" className="size-5 accent-primary-600" checked={lateOnly} onChange={(e) => { setLateOnly(e.target.checked); setLimit(PAGE) }} />
+          <input type="checkbox" className="size-5 accent-leaf-700" checked={lateOnly} onChange={(e) => { setLateOnly(e.target.checked); setLimit(PAGE) }} />
           المتأخرون في الدفع فقط
         </label>
       </Card>
@@ -80,7 +81,7 @@ export function StudentsPage({ rows, programs, canCreate, showMoney, showPhone }
       ) : (
         <Card pad="none">
           {/* Desktop table */}
-          <table className="hidden w-full text-right md:table">
+          <table className="hidden w-full text-right xl:table">
             <thead className="border-b border-soft text-sm text-ink-700">
               <tr>
                 <th className="px-4 py-3 font-medium">رقم القيد</th>
@@ -96,7 +97,7 @@ export function StudentsPage({ rows, programs, canCreate, showMoney, showPhone }
                 <tr key={r.id} className="hover:bg-bg">
                   <td className="px-4 py-3"><Ltr>{r.id}</Ltr></td>
                   <td className="px-4 py-3">
-                    <Link to={`/students/${r.id}`} className="font-semibold text-ink-900 hover:text-primary-700 hover:underline">{r.name}</Link>
+                    <Link to={`/students/${r.id}`} className="font-semibold text-ink-900 hover:text-leaf-700 hover:underline">{r.name}</Link>
                   </td>
                   <td className="px-4 py-3 text-ink-700">
                     {r.current ?? '—'}
@@ -113,7 +114,7 @@ export function StudentsPage({ rows, programs, canCreate, showMoney, showPhone }
           </table>
 
           {/* Phone list */}
-          <ul className="divide-y divide-soft md:hidden">
+          <ul className="divide-y divide-soft xl:hidden">
             {shown.map((r) => (
               <li key={r.id}>
                 <Link to={`/students/${r.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-bg">
@@ -130,7 +131,7 @@ export function StudentsPage({ rows, programs, canCreate, showMoney, showPhone }
 
           {filtered.length > limit && (
             <div className="border-t border-soft p-3 text-center">
-              <button type="button" className="min-h-11 px-4 font-semibold text-primary-700 hover:underline" onClick={() => setLimit((l) => l + PAGE)}>
+              <button type="button" className="min-h-11 px-4 font-semibold text-leaf-700 hover:underline" onClick={() => setLimit((l) => l + PAGE)}>
                 عرض المزيد ({filtered.length - limit} متبقٍ)
               </button>
             </div>

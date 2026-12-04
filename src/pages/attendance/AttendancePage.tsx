@@ -63,7 +63,7 @@ function Chip({ s, active, onClick }: { s: SessionOption; active: boolean; onCli
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`min-h-12 shrink-0 rounded-control border px-3 text-right ${active ? 'border-primary-600 bg-primary-50 text-primary-800 ring-1 ring-primary-600' : 'border-field bg-surface'}`}
+      className={`min-h-12 shrink-0 rounded-control border px-3 text-right ${active ? 'border-leaf-700 bg-lime-50 text-leaf-800 ring-1 ring-leaf-700' : 'border-field bg-surface'}`}
     >
       <span className="block font-semibold">{s.groupCode}{s.isNow && ' · الآن'}</span>
       <span className="block text-sm text-ink-700">{s.timeText} {s.recorded ? '✓' : ''}</span>
@@ -73,7 +73,7 @@ function Chip({ s, active, onClick }: { s: SessionOption; active: boolean; onCli
 
 const MARKS: { value: Exclude<AttendanceMark, 'present'>; label: string; on: string }[] = [
   { value: 'absent', label: 'غائب', on: 'bg-danger-700 text-white border-danger-700' },
-  { value: 'late', label: 'متأخر', on: 'bg-accent-700 text-white border-accent-700' },
+  { value: 'late', label: 'متأخر', on: 'bg-warning-700 text-white border-warning-700' },
   { value: 'excused', label: 'بعذر', on: 'bg-info-700 text-white border-info-700' },
 ]
 
@@ -117,12 +117,14 @@ function SheetEditor({
 
   return (
     <>
-      <section className="mb-3 rounded-card bg-primary-700 p-4 text-white shadow-card sm:p-5">
+      <section className="dark-surface glow-dark mb-3 rounded-card p-4 text-white sm:p-5">
         <p className="flex items-center gap-1.5 text-sm font-semibold text-white/90">
-          {sheet.isNow ? <><Radio size={16} aria-hidden /> حصة الآن</> : sheet.isToday ? 'حصة اليوم' : 'حصة سابقة'}
+          {sheet.isNow ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-lime-400 px-3 py-0.5 text-night-950"><Radio size={16} aria-hidden /> حصة الآن</span>
+          ) : sheet.isToday ? 'حصة اليوم' : 'حصة سابقة'}
           <span className="font-normal">· {formatDayMonth(sheet.date)}</span>
         </p>
-        <h1 className="text-2xl text-white">{sheet.groupCode}</h1>
+        <h1 className="mt-1 text-3xl font-extrabold text-white">{sheet.groupCode}</h1>
         <p className="text-white/90">{sheet.programName} — المستوى {sheet.level}</p>
         <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-white/90">
           <span className="inline-flex items-center gap-1 whitespace-nowrap"><Clock size={14} aria-hidden /> {sheet.timeText}</span>
@@ -147,7 +149,7 @@ function SheetEditor({
             <li
               key={s.id}
               className={`flex min-h-16 items-center gap-2 rounded-card border p-2 ps-3 transition-colors ${
-                m === 'absent' ? 'border-danger-700/40 bg-danger-50' : m === 'late' ? 'border-accent-700/30 bg-warning-50' : m === 'excused' ? 'border-info-700/30 bg-info-50' : 'border-soft bg-surface'
+                m === 'absent' ? 'border-danger-700/40 bg-danger-50' : m === 'late' ? 'border-warning-700/30 bg-warning-50' : m === 'excused' ? 'border-info-700/30 bg-info-50' : 'border-soft bg-surface'
               }`}
             >
               <span className="num w-6 shrink-0 text-sm text-ink-500">{i + 1}</span>
@@ -184,7 +186,7 @@ function SheetEditor({
             <p className="text-sm leading-tight" aria-live="polite">
               <span className="font-semibold text-success-700">حاضر {counts.present}</span>
               {' · '}<span className="text-danger-700">غائب {counts.absent}</span>
-              {' · '}<span className="text-accent-700">متأخر {counts.late}</span>
+              {' · '}<span className="text-warning-700">متأخر {counts.late}</span>
               {' · '}<span className="text-info-700">بعذر {counts.excused}</span>
             </p>
             {saved ? (

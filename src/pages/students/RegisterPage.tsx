@@ -173,6 +173,7 @@ export function RegisterPage({ options, canReceive, canGiveDiscretionary, onRegi
   return (
     <div>
       <PageHeader
+        eyebrow="التسجيل"
         title="تسجيل طالب جديد"
         subtitle={canReceive ? 'من البيانات حتى طباعة الإيصال، في خطوات قصيرة.' : 'تسجّل الطالب مبدئياً، ويستلم المدير الدفعة الأولى.'}
       />
@@ -266,7 +267,7 @@ export function RegisterPage({ options, canReceive, canGiveDiscretionary, onRegi
                   }}
                   aria-pressed={programId === program.id}
                   className={`min-h-20 rounded-card border p-4 text-right transition-colors ${
-                    programId === program.id ? 'border-primary-600 bg-primary-50 ring-1 ring-primary-600' : 'border-field bg-surface hover:bg-bg'
+                    programId === program.id ? 'border-leaf-700 bg-lime-50 ring-1 ring-leaf-700' : 'border-field bg-surface hover:bg-bg'
                   }`}
                 >
                   <span className="block font-semibold">{program.name}</span>
@@ -513,7 +514,7 @@ export function RegisterPage({ options, canReceive, canGiveDiscretionary, onRegi
           {step > 0 ? (
             <Button variant="secondary" onClick={back} icon={<ArrowRight size={20} aria-hidden />}>السابق</Button>
           ) : (
-            <Link to="/students" className="px-2 font-medium text-primary-700 hover:underline">إلغاء</Link>
+            <Link to="/students" className="px-2 font-medium text-leaf-700 hover:underline">إلغاء</Link>
           )}
           {step < 3 && (
             <Button onClick={next} icon={<ArrowLeft size={20} aria-hidden />} className="flex-row-reverse">
@@ -577,7 +578,7 @@ function GroupCard({ g, selected, onSelect }: { g: GroupOption; selected: boolea
       onClick={onSelect}
       aria-pressed={selected}
       className={`rounded-card border p-4 text-right transition-colors disabled:cursor-not-allowed disabled:bg-bg disabled:opacity-70 ${
-        selected ? 'border-primary-600 bg-primary-50 ring-1 ring-primary-600' : 'border-field bg-surface hover:bg-bg'
+        selected ? 'border-leaf-700 bg-lime-50 ring-1 ring-leaf-700' : 'border-field bg-surface hover:bg-bg'
       }`}
     >
       <span className="flex items-center justify-between gap-2">

@@ -40,7 +40,7 @@ export function CertificatePrintPage({ view, verifyUrl }: CertificatePrintPagePr
   return (
     <div className="page-certificate">
       <div className="no-print mb-5">
-        <Link to="/certificates" className="mb-1 inline-flex items-center gap-1 font-medium text-primary-700 hover:underline">
+        <Link to="/certificates" className="mb-1 inline-flex items-center gap-1 font-medium text-leaf-700 hover:underline">
           <ArrowRight size={18} aria-hidden /> الشهادات
         </Link>
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -58,7 +58,7 @@ export function CertificatePrintPage({ view, verifyUrl }: CertificatePrintPagePr
       <Card className="no-print mb-5">
         <div className="flex flex-wrap items-end gap-5">
           <label className="inline-flex min-h-11 cursor-pointer items-center gap-2">
-            <input type="checkbox" className="size-5 accent-primary-600" checked={showPaper} onChange={(e) => setShowPaper(e.target.checked)} />
+            <input type="checkbox" className="size-5 accent-leaf-700" checked={showPaper} onChange={(e) => setShowPaper(e.target.checked)} />
             إظهار الورقة المطبوعة مسبقاً (للمعاينة فقط، لا تُطبع)
           </label>
           <MmInput label="إزاحة لأسفل (مم)" value={top} onChange={setTop} />
